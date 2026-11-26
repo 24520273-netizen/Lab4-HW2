@@ -15,7 +15,7 @@ Hen Ho Nhung Khong Yeu Edition
 | 05 | Responsive card deck | Component tests | TODO |
 | 06 | Keyboard controls | Keyboard and cleanup tests | TODO |
 | 07 | Pointer gestures | 14 pointer tests and browser verification | PASS |
-| 08 | Express and Mongoose models | Connection tests | TODO |
+| 08 | Express and Mongoose models | Tests and real MongoDB connection | PASS |
 | 09 | REST API and persistence | API and database tests | TODO |
 | 10 | Frontend-backend integration | Failure and reload tests | TODO |
 | 11 | Accessibility and reliability | Browser and mobile audit | TODO |
