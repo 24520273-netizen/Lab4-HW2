@@ -322,3 +322,47 @@ footer {
   -webkit-user-select: none;
   cursor: grab;
 }
+
+.status-panel {
+  min-height: 320px;
+  border: 1px solid #494054;
+  border-radius: 24px;
+  background: #211c2d;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 28px;
+}
+
+.status-panel h2 {
+  margin-bottom: 12px;
+  font-size: 24px;
+}
+
+.status-panel p {
+  color: #c4b5d5;
+}
+
+.retry-button {
+  border: 1px solid #f472b6;
+  color: #fff;
+  background: #9d174d;
+  padding: 12px 24px;
+  border-radius: 12px;
+}
+
+.retry-button:hover {
+  background: #be185d;
+}
+
+.request-error {
+  margin-top: 12px;
+  padding: 12px;
+  border: 1px solid #fb7185;
+  border-radius: 12px;
+  background: rgba(251, 113, 133, 0.08);
+  color: #fecdd3;
+  overflow-wrap: anywhere;
+}

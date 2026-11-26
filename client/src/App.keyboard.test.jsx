@@ -1,11 +1,15 @@
 // @vitest-environment jsdom
 
-import { afterEach, describe, expect, it } from "vitest";
-import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import "@testing-library/jest-dom/vitest";
 import App from "./App";
+import { resetMockBackend } from "./test/mockBackend";
+
+vi.mock("./services/swipeApi", async () => import("./test/mockBackend.js"));
 
 afterEach(cleanup);
+beforeEach(resetMockBackend);
 
 const press = (key, options = {}) => {
   fireEvent.keyDown(document, { key, ...options });
@@ -14,43 +18,45 @@ const press = (key, options = {}) => {
 const score = () => screen.getByText("Compatibility Score").parentElement;
 
 describe("Keyboard Swipe Controls", () => {
-  it("ArrowLeft dislikes the current profile", () => {
-    render(<App />);
+  it("ArrowLeft dislikes the current profile", async () => {
+    await renderReady();
     press("ArrowLeft");
 
-    expect(screen.getByRole("heading", { name: "Thanh Truc, 22" })).toBeInTheDocument();
-    expect(score()).toHaveTextContent("-5");
+    expect(await screen.findByRole("heading", { name: "Thanh Truc, 22" })).toBeInTheDocument();
+    await waitFor(() => expect(score()).toHaveTextContent("-5"));
   });
 
-  it("ArrowRight likes the current profile", () => {
-    render(<App />);
+  it("ArrowRight likes the current profile", async () => {
+    await renderReady();
     press("ArrowRight");
 
-    expect(screen.getByRole("heading", { name: "Thanh Truc, 22" })).toBeInTheDocument();
-    expect(score()).toHaveTextContent("10");
+    expect(await screen.findByRole("heading", { name: "Thanh Truc, 22" })).toBeInTheDocument();
+    await waitFor(() => expect(score()).toHaveTextContent("10"));
   });
 
-  it("ArrowUp super likes the current profile", () => {
-    render(<App />);
+  it("ArrowUp super likes the current profile", async () => {
+    await renderReady();
     press("ArrowUp");
 
-    expect(score()).toHaveTextContent("-5");
+    await waitFor(() => expect(score()).toHaveTextContent("-5"));
     expect(screen.getByText("SUPER LIKE")).toBeInTheDocument();
   });
 
-  it("Backspace undoes the most recent swipe", () => {
-    render(<App />);
+  it("Backspace undoes the most recent swipe", async () => {
+    await renderReady();
 
     press("ArrowRight");
+    await screen.findByRole("heading", { name: "Thanh Truc, 22" });
     press("ArrowLeft");
+    await screen.findByRole("heading", { name: "Gia Han, 20" });
     press("Backspace");
 
-    expect(screen.getByRole("heading", { name: "Thanh Truc, 22" })).toBeInTheDocument();
-    expect(score()).toHaveTextContent("10");
+    expect(await screen.findByRole("heading", { name: "Thanh Truc, 22" })).toBeInTheDocument();
+    await waitFor(() => expect(score()).toHaveTextContent("10"));
   });
 
-  it("ignores shortcuts inside editable elements", () => {
-    render(<App />);
+  it("ignores shortcuts inside editable elements", async () => {
+    await renderReady();
 
     for (const tag of ["input", "textarea", "select", "div"]) {
       const element = document.createElement(tag);
@@ -67,30 +73,34 @@ describe("Keyboard Swipe Controls", () => {
       element.remove();
     }
 
-    expect(screen.getByRole("heading", { name: "Minh Anh, 21" })).toBeInTheDocument();
-    expect(score()).toHaveTextContent("0");
+    expect(await screen.findByRole("heading", { name: "Minh Anh, 21" })).toBeInTheDocument();
+    await waitFor(() => expect(score()).toHaveTextContent("0"));
   });
 
-  it("ignores repeated and modified keydown events", () => {
-    render(<App />);
+  it("ignores repeated and modified keydown events", async () => {
+    await renderReady();
 
     press("ArrowRight", { repeat: true });
     press("ArrowRight", { ctrlKey: true });
     press("ArrowRight", { altKey: true });
     press("ArrowRight", { metaKey: true });
 
-    expect(score()).toHaveTextContent("0");
+    await waitFor(() => expect(score()).toHaveTextContent("0"));
 
     press("ArrowRight");
 
-    expect(score()).toHaveTextContent("10");
+    await waitFor(() => expect(score()).toHaveTextContent("10"));
   });
 
-  it("handles Backspace safely with empty history", () => {
-    render(<App />);
+  it("handles Backspace safely with empty history", async () => {
+    await renderReady();
     press("Backspace");
 
-    expect(screen.getByRole("heading", { name: "Minh Anh, 21" })).toBeInTheDocument();
-    expect(score()).toHaveTextContent("0");
+    expect(await screen.findByRole("heading", { name: "Minh Anh, 21" })).toBeInTheDocument();
+    await waitFor(() => expect(score()).toHaveTextContent("0"));
   });
 });
+async function renderReady() {
+  render(<App />);
+  await screen.findByRole("heading", { name: "Minh Anh, 21" });
+}

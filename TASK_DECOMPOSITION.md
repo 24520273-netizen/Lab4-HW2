@@ -17,7 +17,7 @@ Hen Ho Nhung Khong Yeu Edition
 | 07 | Pointer gestures | 14 pointer tests and browser verification | PASS |
 | 08 | Express and Mongoose models | Tests and real MongoDB connection | PASS |
 | 09 | REST API and persistence | Real MongoDB integration and Undo tests | PASS |
-| 10 | Frontend-backend integration | Failure and reload tests | TODO |
+| 10 | Frontend-backend integration | API, recovery, reload and browser tests | PASS |
 | 11 | Accessibility and reliability | Browser and mobile audit | TODO |
 | 12 | Final documentation | Full verification | TODO |
 

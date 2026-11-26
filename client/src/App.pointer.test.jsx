@@ -1,11 +1,15 @@
 // @vitest-environment jsdom
 
-import { afterEach, describe, expect, it } from "vitest";
-import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import "@testing-library/jest-dom/vitest";
 import App from "./App";
+import { resetMockBackend } from "./test/mockBackend";
+
+vi.mock("./services/swipeApi", async () => import("./test/mockBackend.js"));
 
 afterEach(cleanup);
+beforeEach(resetMockBackend);
 
 function getCard() {
   return screen.getByRole("article", { name: /profile/i });
@@ -46,116 +50,116 @@ function score() {
 }
 
 describe("Pointer Swipe Controls", () => {
-  it("swipes right when dx exceeds 50", () => {
-    render(<App />);
+  it("swipes right when dx exceeds 50", async () => {
+    await renderReady();
     drag(100, 170);
 
-    expect(screen.getByRole("heading", { name: "Thanh Truc, 22" })).toBeInTheDocument();
-    expect(score()).toHaveTextContent("10");
+    expect(await screen.findByRole("heading", { name: "Thanh Truc, 22" })).toBeInTheDocument();
+    await waitFor(() => expect(score()).toHaveTextContent("10"));
   });
 
-  it("swipes left when dx is less than -50", () => {
-    render(<App />);
+  it("swipes left when dx is less than -50", async () => {
+    await renderReady();
     drag(170, 100);
 
-    expect(screen.getByRole("heading", { name: "Thanh Truc, 22" })).toBeInTheDocument();
-    expect(score()).toHaveTextContent("-5");
+    expect(await screen.findByRole("heading", { name: "Thanh Truc, 22" })).toBeInTheDocument();
+    await waitFor(() => expect(score()).toHaveTextContent("-5"));
   });
 
-  it("does not swipe at exactly 50px", () => {
-    render(<App />);
+  it("does not swipe at exactly 50px", async () => {
+    await renderReady();
     drag(100, 150);
     drag(150, 100);
 
-    expect(screen.getByRole("heading", { name: "Minh Anh, 21" })).toBeInTheDocument();
-    expect(score()).toHaveTextContent("0");
+    expect(await screen.findByRole("heading", { name: "Minh Anh, 21" })).toBeInTheDocument();
+    await waitFor(() => expect(score()).toHaveTextContent("0"));
   });
 
-  it("does not swipe below threshold", () => {
-    render(<App />);
+  it("does not swipe below threshold", async () => {
+    await renderReady();
     drag(100, 149);
     drag(149, 100);
 
-    expect(screen.getByRole("heading", { name: "Minh Anh, 21" })).toBeInTheDocument();
+    expect(await screen.findByRole("heading", { name: "Minh Anh, 21" })).toBeInTheDocument();
   });
 
-  it("ignores mostly vertical gestures", () => {
-    render(<App />);
+  it("ignores mostly vertical gestures", async () => {
+    await renderReady();
     drag(100, 180, 100, 250);
 
-    expect(screen.getByRole("heading", { name: "Minh Anh, 21" })).toBeInTheDocument();
+    expect(await screen.findByRole("heading", { name: "Minh Anh, 21" })).toBeInTheDocument();
   });
 
-  it("cancels interrupted gestures", () => {
-    render(<App />);
+  it("cancels interrupted gestures", async () => {
+    await renderReady();
     const card = getCard();
 
     pointerDown(card, 100);
     fireEvent.pointerCancel(card, { pointerId: 1 });
     pointerUp(card, 180);
 
-    expect(screen.getByRole("heading", { name: "Minh Anh, 21" })).toBeInTheDocument();
+    expect(await screen.findByRole("heading", { name: "Minh Anh, 21" })).toBeInTheDocument();
   });
 
-  it("resets gestures after lost pointer capture", () => {
-    render(<App />);
+  it("resets gestures after lost pointer capture", async () => {
+    await renderReady();
     const card = getCard();
 
     pointerDown(card, 100);
     fireEvent.lostPointerCapture(card, { pointerId: 1 });
     pointerUp(card, 180);
 
-    expect(screen.getByRole("heading", { name: "Minh Anh, 21" })).toBeInTheDocument();
+    expect(await screen.findByRole("heading", { name: "Minh Anh, 21" })).toBeInTheDocument();
   });
 
-  it("ignores mismatched pointer IDs", () => {
-    render(<App />);
+  it("ignores mismatched pointer IDs", async () => {
+    await renderReady();
     const card = getCard();
 
     pointerDown(card, 100, 100, { pointerId: 1 });
     pointerUp(card, 180, 100, { pointerId: 2 });
 
-    expect(screen.getByRole("heading", { name: "Minh Anh, 21" })).toBeInTheDocument();
+    expect(await screen.findByRole("heading", { name: "Minh Anh, 21" })).toBeInTheDocument();
   });
 
-  it("ignores pointerup without pointerdown", () => {
-    render(<App />);
+  it("ignores pointerup without pointerdown", async () => {
+    await renderReady();
     pointerUp(getCard(), 180);
 
-    expect(screen.getByRole("heading", { name: "Minh Anh, 21" })).toBeInTheDocument();
+    expect(await screen.findByRole("heading", { name: "Minh Anh, 21" })).toBeInTheDocument();
   });
 
-  it("prevents duplicate pointerup swipes", () => {
-    render(<App />);
+  it("prevents duplicate pointerup swipes", async () => {
+    await renderReady();
     const card = getCard();
 
     pointerDown(card, 100);
     pointerUp(card, 180);
     pointerUp(card, 180);
 
-    expect(screen.getByRole("heading", { name: "Thanh Truc, 22" })).toBeInTheDocument();
+    expect(await screen.findByRole("heading", { name: "Thanh Truc, 22" })).toBeInTheDocument();
     expect(screen.getByText("Total Swipes").parentElement).toHaveTextContent("1");
   });
 
-  it("supports touch pointer events", () => {
-    render(<App />);
+  it("supports touch pointer events", async () => {
+    await renderReady();
     drag(100, 170, 100, 100, { pointerType: "touch" });
 
-    expect(score()).toHaveTextContent("10");
+    await waitFor(() => expect(score()).toHaveTextContent("10"));
   });
 
-  it("ignores non-primary pointers", () => {
-    render(<App />);
+  it("ignores non-primary pointers", async () => {
+    await renderReady();
     drag(100, 180, 100, 100, {
       pointerId: 2,
       isPrimary: false
     });
 
-    expect(score()).toHaveTextContent("0");
+    await waitFor(() => expect(score()).toHaveTextContent("0"));
   });
 
-  it("does not apply an old gesture to the next card", () => {
-    render(<App />);
+  it("does not apply an old gesture to the next card", async () => {
+    await renderReady();
     const card = getCard();
 
     pointerDown(card, 100);
@@ -166,19 +170,24 @@ describe("Pointer Swipe Controls", () => {
 
     pointerUp(card, 180);
 
-    expect(screen.getByRole("heading", { name: "Thanh Truc, 22" })).toBeInTheDocument();
+    expect(await screen.findByRole("heading", { name: "Thanh Truc, 22" })).toBeInTheDocument();
     expect(screen.getByText("Total Swipes").parentElement).toHaveTextContent("1");
   });
 
-  it("allows undo after pointer swipe", () => {
-    render(<App />);
+  it("allows undo after pointer swipe", async () => {
+    await renderReady();
     drag(100, 180);
+    await screen.findByRole("heading", { name: "Thanh Truc, 22" });
 
     fireEvent.click(
       screen.getByRole("button", { name: "Undo last swipe" })
     );
 
-    expect(screen.getByRole("heading", { name: "Minh Anh, 21" })).toBeInTheDocument();
-    expect(score()).toHaveTextContent("0");
+    expect(await screen.findByRole("heading", { name: "Minh Anh, 21" })).toBeInTheDocument();
+    await waitFor(() => expect(score()).toHaveTextContent("0"));
   });
 });
+async function renderReady() {
+  render(<App />);
+  await screen.findByRole("heading", { name: "Minh Anh, 21" });
+}
