@@ -10,8 +10,8 @@ Hen Ho Nhung Khong Yeu Edition
 |---|---|---|---|
 | 01 | Project initialization | Lint, test, build | PASS |
 | 02 | Architecture and contracts | Documentation review | PASS |
-| 03 | Domain contract tests | Expected failing tests | TODO |
-| 04 | Queue, LIFO undo and score | Domain tests | TODO |
+| 03 | Domain contract tests | 18 expected failing tests | PASS |
+| 04 | Queue, LIFO undo and score | 18/18 domain tests passed | PASS |
 | 05 | Responsive card deck | Component tests | TODO |
 | 06 | Keyboard controls | Keyboard and cleanup tests | TODO |
 | 07 | Pointer gestures | Threshold and cancellation tests | TODO |
