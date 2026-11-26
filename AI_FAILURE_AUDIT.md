@@ -1,33 +1,110 @@
 # AI Failure Audit
 
-This document records actual issues encountered during
-AI-assisted project development.
+Project: HEARTSYNC - Full-Stack Card-Swipe Deck
 
-## AF-01: Missing package.json
+This document records actual problems encountered
+during AI-assisted development.
 
-- Error: ENOENT during npm lint, test and build.
-- Cause: Project initialization was incomplete.
-- Correction: Initialize the missing server and root packages.
-- Verification: All three package.json files exist.
+## AF-01 - Missing package.json
 
-## AF-02: npm pkg set failure
+Observed error:
+ENOENT when running npm lint, test and build.
 
-- Error: EUSAGE during package script configuration.
-- Likely cause: PowerShell argument quoting.
-- Correction: Update package.json using PowerShell JSON serialization.
-- Verification: Root, client and server scripts were checked.
+Problem:
+The initial project setup was incomplete.
+The root and server packages had not been initialized.
 
-## AF-03: Invalid package configuration
+Correction:
+Initialized the missing packages and installed dependencies.
 
-- Error: ERR_INVALID_PACKAGE_CONFIG during Vitest execution.
-- Likely cause: UTF-8 BOM introduced by Windows PowerShell.
-- Correction: Rewrite package.json files using UTF-8 without BOM.
-- Verification: User confirmed JSON validation, lint, test and build passed.
+Verification:
+All required package.json files were present.
+Lint, tests and build could run.
 
-## Prevention Rules
+## AF-02 - npm pkg set EUSAGE
 
-- Use UTF-8 without BOM.
+Observed error:
+npm pkg set expects a key=value pair of args.
+
+Likely cause:
+PowerShell argument quoting in the generated commands.
+
+Correction:
+Updated package.json using PowerShell JSON serialization.
+
+Verification:
+Root, frontend and backend npm scripts were checked.
+
+## AF-03 - Invalid package configuration
+
+Observed error:
+ERR_INVALID_PACKAGE_CONFIG during Vitest execution.
+
+Likely cause:
+UTF-8 BOM introduced when package.json was written
+by Windows PowerShell.
+
+Correction:
+Rewrote package.json files using UTF-8 without BOM.
+
+Verification:
+JSON parsing, lint, tests and build passed.
+
+Prevention:
+Use UTF8Encoding(false) when generating project files.
+
+## AF-04 - Incomplete Git staging
+
+Observed problem:
+Some frontend assets and component tests were missing
+from committed project history.
+
+Affected files included:
+- Frontend CSS
+- Profile data
+- Swipe controls
+- Swipe history
+- Component tests
+
+Correction:
+Committed the missing frontend assets and tests.
+
+Verification:
+Git status returned a clean working tree.
+
+## AF-05 - Misleading PowerShell array count
+
+Observed problem:
+The reported count of API results appeared as one
+even though the backend contained multiple records.
+
+Cause:
+PowerShell output and array wrapping behavior
+affected interpretation of Invoke-RestMethod results.
+
+Correction:
+Inspected the actual JSON API response and verified
+the document count directly.
+
+Verification:
+GET /api/profiles returned six profiles.
+GET /api/swipes returned persisted swipe records.
+MongoDB Compass displayed the stored records.
+
+## Lessons Learned
+
+- Verify that setup scripts finish successfully.
 - Check native command exit codes.
-- Verify generated package scripts.
-- Do not commit when verification fails.
-- Record actual failures without inventing evidence.
+- Use UTF-8 without BOM for generated JSON files.
+- Confirm all application files are tracked by Git.
+- Never rely only on a displayed PowerShell count.
+- Verify persistence through both REST API and MongoDB.
+- Keep tests aligned with asynchronous application behavior.
+- Run lint, tests and build before feature commits.
+- Never commit .env files or node_modules.
+
+## Audit Policy
+
+Only observed issues are recorded.
+Expected RED tests in TDD are not counted as AI failures.
+Unverified causes are described as likely, not proven.

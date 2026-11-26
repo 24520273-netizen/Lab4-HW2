@@ -19,7 +19,7 @@ Hen Ho Nhung Khong Yeu Edition
 | 09 | REST API and persistence | Real MongoDB integration and Undo tests | PASS |
 | 10 | Frontend-backend integration | API, recovery, reload and browser tests | PASS |
 | 11 | Accessibility and reliability | Browser and mobile audit | TODO |
-| 12 | Final documentation | Full verification | TODO |
+| 12 | Final documentation | Final lint, test, build and evidence checklist | PASS |
 
 ## Domain Contracts
 - Profiles have stable IDs and deterministic ordering.
