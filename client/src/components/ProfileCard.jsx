@@ -15,7 +15,7 @@ export default function ProfileCard({ profile, onSwipe }) {
   }
 
   return (
-    <article {...pointerHandlers} className="profile-card swipeable" aria-label={`${profile.name}'s profile`}>
+    <article {...pointerHandlers} className="profile-card swipeable" tabIndex={0} aria-describedby="keyboard-hint" aria-label={`${profile.name}'s profile`}>
       <div className="profile-avatar" style={{ backgroundColor: profile.color }}>
         <span aria-hidden="true">{profile.avatar}</span>
       </div>

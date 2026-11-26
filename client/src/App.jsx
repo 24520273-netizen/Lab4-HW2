@@ -214,12 +214,15 @@ export default function App() {
 
   return (
     <div className="app-shell">
+      <a className="skip-link" href="#main-content">
+        Skip to content
+      </a>
       <header className="site-header">
         <div className="brand">HEART<span>SYNC</span></div>
         <span className="edition">UIT WEB APPLICATION</span>
       </header>
 
-      <main className="main-content">
+      <main id="main-content" className="main-content" tabIndex={-1}>
         <section className="intro">
           <span className="eyebrow">THE CARD-SWIPE EXPERIENCE</span>
           <h1>Hẹn Hò Nhưng Không Yêu</h1>
@@ -246,7 +249,7 @@ export default function App() {
         </section>
 
         <div className="deck-layout">
-          <section className="deck-panel" aria-label="Profile deck">
+          <section className="deck-panel" aria-label="Profile deck" aria-busy={pending}>
             {phase === "loading" && (
               <div className="status-panel" role="status">
                 <h2>Loading profiles...</h2>
@@ -289,7 +292,11 @@ export default function App() {
                   canUndo={canUndo}
                 />
 
-                <p className="deck-note">
+                <p id="keyboard-hint" className="keyboard-hint">
+                  Keyboard: Left = Dislike · Right = Like · Up = Super Like · Backspace = Undo
+                </p>
+
+                <p className="deck-note" role="status" aria-live="polite">
                   {pending
                     ? "Saving your action..."
                     : "Choose carefully. You can always undo your last swipe."}

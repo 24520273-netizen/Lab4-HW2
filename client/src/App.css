@@ -366,3 +366,42 @@ footer {
   color: #fecdd3;
   overflow-wrap: anywhere;
 }
+
+.skip-link {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 12px 18px;
+  background: #f9a8d4;
+  color: #15121e;
+  border-radius: 10px;
+  font-weight: 700;
+  transform: translateY(-200%);
+  z-index: 1000;
+}
+
+.skip-link:focus-visible {
+  transform: translateY(0);
+  outline: 3px solid #ffffff;
+  outline-offset: 3px;
+}
+
+.profile-card.swipeable:focus-visible {
+  outline: 3px solid #f9a8d4;
+  outline-offset: 4px;
+}
+
+.keyboard-hint {
+  color: #e2d9ed;
+  font-size: 12px;
+  line-height: 1.6;
+  text-align: center;
+  margin: 16px 0 8px;
+}
+
+@media (max-width: 420px) {
+  .keyboard-hint {
+    padding: 0 8px;
+    font-size: 11px;
+  }
+}
