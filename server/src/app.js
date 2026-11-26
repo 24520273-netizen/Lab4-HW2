@@ -1,6 +1,8 @@
 import cors from "cors";
 import express from "express";
 import mongoose from "mongoose";
+import { profileRouter } from "./routes/profiles.js";
+import { swipeRouter } from "./routes/swipes.js";
 
 export const app = express();
 
@@ -21,6 +23,8 @@ app.get("/api/health", (req, res) => {
   });
 });
 
+app.use("/api", profileRouter);
+app.use("/api", swipeRouter);
 app.use((req, res) => {
   res.status(404).json({
     error: "Route not found"

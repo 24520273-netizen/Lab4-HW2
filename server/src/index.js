@@ -2,12 +2,16 @@ import "dotenv/config";
 import mongoose from "mongoose";
 import { app } from "./app.js";
 import { connectDatabase } from "./config/database.js";
+import { Profile } from "./models/Profile.js";
+import { Swipe } from "./models/Swipe.js";
 
 const port = Number(process.env.PORT || 3001);
 
 async function startServer() {
   try {
     await connectDatabase();
+    await Profile.init();
+    await Swipe.init();
 
     const server = app.listen(port, () => {
       console.log(`Express API running at http://localhost:${port}`);
