@@ -19,13 +19,13 @@ export default function App() {
   const currentCard = getCurrentCard(deck);
   const score = deriveScore(deck.history);
 
-  const handleSwipe = useCallback((type) => {
-    if (!currentCard) return;
+  const handleSwipe = useCallback((type, expectedProfileId) => {
+    const profileId = expectedProfileId ?? currentCard?.id;
 
-    const expectedProfileId = currentCard.id;
+    if (!profileId) return;
 
     setDeck((previous) =>
-      swipeCard(previous, type, expectedProfileId)
+      swipeCard(previous, type, profileId)
     );
   }, [currentCard]);
 
@@ -73,7 +73,7 @@ export default function App() {
 
         <div className="deck-layout">
           <section className="deck-panel" aria-label="Profile deck">
-            <ProfileCard profile={currentCard} />
+            <ProfileCard profile={currentCard} onSwipe={handleSwipe} />
 
             <SwipeControls
               onSwipe={handleSwipe}

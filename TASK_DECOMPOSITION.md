@@ -14,7 +14,7 @@ Hen Ho Nhung Khong Yeu Edition
 | 04 | Queue, LIFO undo and score | 18/18 domain tests passed | PASS |
 | 05 | Responsive card deck | Component tests | TODO |
 | 06 | Keyboard controls | Keyboard and cleanup tests | TODO |
-| 07 | Pointer gestures | Threshold and cancellation tests | TODO |
+| 07 | Pointer gestures | 14 pointer tests and browser verification | PASS |
 | 08 | Express and Mongoose models | Connection tests | TODO |
 | 09 | REST API and persistence | API and database tests | TODO |
 | 10 | Frontend-backend integration | Failure and reload tests | TODO |
