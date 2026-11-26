@@ -1,0 +1,22 @@
+{
+    "name":  "lab4-hw2",
+    "version":  "1.0.0",
+    "description":  "",
+    "main":  "index.js",
+    "scripts":  {
+                    "dev":  "concurrently \"npm.cmd --prefix client run dev\" \"npm.cmd --prefix server run dev\"",
+                    "lint":  "npm.cmd --prefix client run lint \u0026\u0026 npm.cmd --prefix server run lint",
+                    "test":  "npm.cmd --prefix client run test \u0026\u0026 npm.cmd --prefix server run test",
+                    "build":  "npm.cmd --prefix client run build"
+                },
+    "keywords":  [
+
+                 ],
+    "author":  "",
+    "license":  "ISC",
+    "type":  "commonjs",
+    "devDependencies":  {
+                            "concurrently":  "^10.0.7"
+                        },
+    "private":  true
+}
